@@ -39,8 +39,14 @@ The project should emphasize:
 - bring-your-own infrastructure where practical
 - clear boundaries between database schema, server behavior, and frontend helpers
 
+## Repository structure
+
+PgKit is organized as a Node.js monorepo. Future packages will live under `packages/` and may be published independently. Focused packages can provide individual capabilities, while higher-level preset packages can compose them into an integrated setup.
+
+No implementation packages exist yet. Package names, boundaries, and tooling will be introduced only as concrete requirements emerge.
+
 ## Status
 
 This project is at the initial exploration stage. The current priority is to create a minimal repository that captures the project direction and provides a clean place to develop the first concrete module.
 
-See [Project Context](docs/project-context.md) for the current exploration areas. Technical architecture and tooling choices remain intentionally open.
+See [Project Context](docs/project-context.md) for the current exploration areas. Choices beyond the basic Node.js workspace structure remain intentionally open.

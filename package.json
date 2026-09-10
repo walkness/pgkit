@@ -1,0 +1,9 @@
+{
+  "name": "pgkit",
+  "private": true,
+  "description": "An exploratory application platform built around PostGraphile, PostgreSQL, and GraphQL.",
+  "packageManager": "npm@11.19.0",
+  "workspaces": [
+    "packages/*"
+  ]
+}

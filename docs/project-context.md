@@ -38,8 +38,14 @@ Applications often need a way to notify clients when relevant data changes, jobs
 
 Applications need frontend helpers that make these platform pieces straightforward to use without forcing all users into one frontend framework or GraphQL client.
 
+## Package model
+
+PgKit is intended to be a Node.js monorepo containing packages that can be published separately and adopted incrementally. Individual packages may address focused concerns such as authentication, authorization, storage, or framework integration. Other packages may compose those capabilities into opinionated presets for common application setups.
+
+This model establishes how future work can be organized without deciding the final package list or the internal architecture of any package.
+
 ## Repository purpose
 
 The initial repository should provide a clean foundation for exploring the project. It should contain concise documentation and enough structure to support future implementation work while leaving technical choices open until they are made deliberately.
 
-At this stage, the repository does not define package boundaries, build or release tooling, migration tooling, frontend frameworks, GraphQL clients, infrastructure providers, or implementations for auth, jobs, storage, or realtime features. Those decisions should be introduced incrementally in response to concrete requirements.
+At this stage, the repository does not define individual package boundaries, build or release tooling, migration tooling, supported frontend frameworks, GraphQL clients, infrastructure providers, or implementations for auth, jobs, storage, or realtime features. Those decisions should be introduced incrementally in response to concrete requirements.
