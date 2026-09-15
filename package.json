@@ -4,10 +4,12 @@
   "description": "An exploratory application platform built around PostGraphile, PostgreSQL, and GraphQL.",
   "packageManager": "npm@11.19.0",
   "workspaces": [
-    "packages/*"
+    "packages/*",
+    "examples/*"
   ],
   "scripts": {
     "build": "node node_modules/typescript-native/bin/tsc -b",
+    "build:watch:poll": "node scripts/watch-build.mjs",
     "check": "npm run format:check && npm run lint && npm run typecheck && npm test",
     "clean": "node node_modules/typescript-native/bin/tsc -b --clean",
     "format": "prettier --write .",

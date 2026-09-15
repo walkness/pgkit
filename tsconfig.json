@@ -3,6 +3,12 @@
   "references": [
     {
       "path": "./packages/core"
+    },
+    {
+      "path": "./packages/auth"
+    },
+    {
+      "path": "./examples/basic"
     }
   ]
 }

@@ -49,8 +49,9 @@ PgKit is currently designed for greenfield projects. It targets PostGraphile 5 e
 PgKit is a Node.js monorepo with packages that can be adopted independently:
 
 - [`@pgkit/core`](packages/core/README.md): migration configuration, planning, SQL generation, execution, and the shared response adapter interface.
+- [`@pgkit/auth`](packages/auth/README.md): managed or application-owned Better Auth integration, GraphQL auth fields, session context, cookie delivery, and PostgreSQL RLS settings.
 
-Build and validation tooling is shared at the repository root; see [Contributing](CONTRIBUTING.md) for setup and checks.
+The [basic example](examples/basic/README.md) runs auth and PostGraphile in an application-owned Node HTTP process with a disposable PostgreSQL database. Build and validation tooling is shared at the repository root; see [Contributing](CONTRIBUTING.md) for setup and checks.
 
 ## Status
 

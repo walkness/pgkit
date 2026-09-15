@@ -1,0 +1,22 @@
+name: pgkit
+
+services:
+  dist-watch:
+    image: node:24-alpine
+    working_dir: /workspace
+    init: true
+    restart: unless-stopped
+    command:
+      - sh
+      - -c
+      - >-
+        npm ci &&
+        npm run build:watch:poll
+    volumes:
+      - .:/workspace
+      - node_modules:/workspace/node_modules
+      - auth_node_modules:/workspace/packages/auth/node_modules
+
+volumes:
+  node_modules:
+  auth_node_modules:

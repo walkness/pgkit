@@ -1,0 +1,38 @@
+{
+  "name": "@pgkit/auth",
+  "version": "0.0.0",
+  "description": "Better Auth integration for PostGraphile 5 and PgKit.",
+  "type": "module",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/walkness/pgkit.git",
+    "directory": "packages/auth"
+  },
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist",
+    "docs"
+  ],
+  "engines": {
+    "node": ">=24.0.0"
+  },
+  "dependencies": {
+    "@pgkit/core": "0.0.0",
+    "better-auth": "1.7.30",
+    "kysely": "0.29.5",
+    "pg": "8.23.0",
+    "pg-connection-string": "2.14.0"
+  },
+  "peerDependencies": {
+    "postgraphile": "^5.1.5"
+  },
+  "devDependencies": {
+    "postgraphile": "5.1.5"
+  }
+}

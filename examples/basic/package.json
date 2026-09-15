@@ -1,0 +1,17 @@
+{
+  "name": "@pgkit/example-basic",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "db:up": "docker compose up -d --wait",
+    "db:down": "docker compose down -v",
+    "migrate": "pgkit migrate",
+    "generate": "pgkit generate",
+    "start": "node dist/server.js"
+  },
+  "dependencies": {
+    "@pgkit/auth": "0.0.0",
+    "@pgkit/core": "0.0.0",
+    "postgraphile": "5.1.5"
+  }
+}

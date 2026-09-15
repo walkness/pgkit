@@ -17,7 +17,7 @@ Migration is an explicit development or deployment action. PgKit must not apply 
 
 ## Current implementation
 
-[`@pgkit/core`](../packages/core/README.md) implements migration provider registration, dependency ordering, plan cleanup, SQL generation, and direct execution. Database-owning integrations can supply providers through this interface; delegated and native provider implementations remain future work.
+[`@pgkit/core`](../packages/core/README.md) implements migration provider registration, dependency ordering, plan cleanup, SQL generation, and direct execution. [`@pgkit/auth`](../packages/auth/README.md) implements a managed Better Auth provider using upstream schema planning and Kysely transactions. Application-owned Better Auth integrations register no migrations.
 
 Native versioned SQL providers, the PgKit migration registry, and automatic runtime compatibility validation are future work. The examples and requirements for those features below describe their intended design, not currently exported APIs.
 
@@ -112,7 +112,7 @@ defineSqlMigrationProvider({
 });
 ```
 
-A delegated provider adapts a library's existing planner. A future Better Auth integration could expose an API such as:
+A delegated provider adapts a library's existing planner. Managed Auth uses the current exported API:
 
 ```ts
 createBetterAuthMigrationProvider({ pool, schema, betterAuthOptions });

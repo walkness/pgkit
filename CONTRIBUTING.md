@@ -32,6 +32,15 @@ typescript-eslint requires the TypeScript 6 compiler API. The root
 scripts invoke it explicitly. Both compiler dependencies are managed at the root.
 Remove the alias when typescript-eslint supports TypeScript 7.
 
+Tests that need PostgreSQL run when `PGKIT_TEST_DATABASE_URL` is set. The basic
+example supplies a disposable database:
+
+```sh
+npm run db:up --workspace @pgkit/example-basic
+PGKIT_TEST_DATABASE_URL=postgres://postgres:postgres@127.0.0.1:54329/pgkit_example npm run check
+npm run db:down --workspace @pgkit/example-basic
+```
+
 Run `npm run build` before inspecting package output. Do not commit `dist` or
 `node_modules`.
 
