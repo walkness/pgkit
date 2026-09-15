@@ -199,7 +199,8 @@ PgKit requirement. Native handler sessions use the same instance as GraphQL.
 
 Auth mutations require `requestContext.pgKitResponse`, the framework-neutral
 [`PgKitResponseAdapter`](https://github.com/walkness/pgkit/blob/main/packages/core/README.md#response-adapter) defined by Core.
-The HTTP integration supplies one per request. The [Node HTTP example](https://github.com/walkness/pgkit/blob/main/examples/basic/src/response.ts)
+The HTTP integration supplies one per request. `@pgkit/nextjs` supplies it
+automatically; the [Node HTTP example](https://github.com/walkness/pgkit/blob/main/examples/basic/src/response.ts)
 implements it against the host's outgoing response.
 
 Auth verifies that the adapter exists and is uncommitted **before** invoking

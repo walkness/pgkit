@@ -1,0 +1,31 @@
+{
+  "name": "@pgkit/nextjs",
+  "version": "0.0.0",
+  "description": "PostGraphile 5 integration for Next.js App Router route handlers.",
+  "type": "module",
+  "license": "MIT",
+  "sideEffects": false,
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist"
+  ],
+  "engines": {
+    "node": ">=24.0.0"
+  },
+  "dependencies": {
+    "@pgkit/core": "0.0.0"
+  },
+  "peerDependencies": {
+    "next": "^16.3.4",
+    "postgraphile": "^5.1.5"
+  },
+  "devDependencies": {
+    "next": "16.3.4",
+    "postgraphile": "5.1.5"
+  }
+}

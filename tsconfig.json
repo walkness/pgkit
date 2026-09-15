@@ -1,14 +1,9 @@
 {
   "files": [],
   "references": [
-    {
-      "path": "./packages/core"
-    },
-    {
-      "path": "./packages/auth"
-    },
-    {
-      "path": "./examples/basic"
-    }
+    { "path": "./packages/core" },
+    { "path": "./packages/auth" },
+    { "path": "./packages/nextjs" },
+    { "path": "./examples/basic" }
   ]
 }

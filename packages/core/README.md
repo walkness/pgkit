@@ -151,7 +151,8 @@ must throw once `committed` is true. The host commits headers before streaming
 starts, so consumers must finish header and cookie writes before that point.
 
 The HTTP integration creates and owns the adapter; consumers such as auth use
-only this interface. Servers implement it against their own outgoing response. Core imports no Next.js or
+only this interface. `@pgkit/nextjs` supplies it automatically. Other servers can
+implement it against their own outgoing response. Core imports no Next.js or
 HTTP-server implementation. The adapter does not own status, body, or streaming;
 those remain the host's responsibility.
 
