@@ -14,13 +14,37 @@ A typical application built with this approach might use:
 
 The broader project asks what reusable pieces would make this architecture easier to start, easier to repeat, and easier to operate across multiple applications.
 
+## Hard constraints
+
+### Library-first runtime model
+
+PgKit consists primarily of Node.js libraries, presets, plugins, migrations, client helpers, and build-time tooling. Runtime code executes inside processes controlled, configured, and deployed by the consuming application, or inside its PostgreSQL database.
+
+The default adoption path must not require:
+
+- a PgKit-owned standalone service or control plane
+- a mandatory companion daemon, sidecar, container, or runtime
+- PgKit to create, deploy, or operate a service on the application's behalf
+
+Applications may run PgKit libraries in an existing web service, an asynchronous worker, a scheduled process, or a dedicated service when that architecture is useful. Future worker or process-oriented packages may therefore be designed for separate deployment, but the consuming application remains responsible for hosting and operating them.
+
+A package may export request handlers, middleware, worker loops, or entrypoint helpers. It must not silently start listeners or processes, and a separately deployed runtime must be an explicit application choice rather than the default requirement for using PgKit.
+
+### Greenfield and current versions
+
+PgKit is currently intended for greenfield projects. It targets the latest stable PostGraphile 5 release exclusively. PostGraphile 4 compatibility is out of scope.
+
+The same policy applies to other dependencies and integrations: new work targets their current stable versions when implementation begins. PgKit does not add compatibility for deprecated APIs, legacy schemas, historical versions, or migration paths from older integrations unless that scope is explicitly adopted later.
+
 ## Application platform areas
 
-PgKit may eventually include modules or conventions for several platform concerns.
+Migration tooling and the shared response interface are implemented. Authentication remains a future area. Storage, jobs, application event delivery, and client helpers remain future areas.
 
 ### Auth and session context
 
 Applications need a repeatable way to authenticate users, resolve request context, and pass trusted user/session information into PostgreSQL so RLS policies and database functions can enforce authorization.
+
+A future auth integration should connect trusted sessions to PostgreSQL settings. Applications define their own roles, profile tables, and RLS policies.
 
 ### Storage
 
@@ -38,14 +62,24 @@ Applications often need a way to notify clients when relevant data changes, jobs
 
 Applications need frontend helpers that make these platform pieces straightforward to use without forcing all users into one frontend framework or GraphQL client.
 
+Frontend framework integration, client helpers, and a GraphQL client choice remain open.
+
 ## Package model
 
-PgKit is intended to be a Node.js monorepo containing packages that can be published separately and adopted incrementally. Individual packages may address focused concerns such as authentication, authorization, storage, or framework integration. Other packages may compose those capabilities into opinionated presets for common application setups.
+PgKit is a Node.js monorepo containing packages that can be published separately and adopted incrementally. The current package is `@pgkit/core` for shared interfaces and migration tooling.
 
-This model establishes how future work can be organized without deciding the final package list or the internal architecture of any package.
+Future packages may address storage, jobs, client helpers, or opinionated presets. Their boundaries will follow concrete application requirements.
+
+## Database schema and migrations
+
+Each database-owning integration supplies a migration provider for its fixed PgKit schema. The provider's direct and generated workflows derive from the same plan; PgKit does not require that plan to originate as static PgKit-authored SQL. Developers may either run PgKit's explicit migration command or render the plan as PostgreSQL SQL for their existing migration system. Runtime schema validation does not apply DDL automatically.
+
+See [Database Schema and Migrations](database-schema-and-migrations.md) for the schema ownership rules, integration contract, direct and generated workflows, registry invariants, and implementation decision.
+
+Core implements provider ordering, plan execution and cleanup, SQL generation, and the CLI. A native versioned PgKit migration registry and automatic runtime compatibility validation are not implemented.
 
 ## Repository purpose
 
-The initial repository should provide a clean foundation for exploring the project. It should contain concise documentation and enough structure to support future implementation work while leaving technical choices open until they are made deliberately.
+The repository contains the first implementation packages, package documentation, architecture decisions, shared build and validation tooling. It remains experimental while supporting application development.
 
-At this stage, the repository does not define individual package boundaries, build or release tooling, migration tooling, supported frontend frameworks, GraphQL clients, infrastructure providers, or implementations for auth, jobs, storage, or realtime features. Those decisions should be introduced incrementally in response to concrete requirements.
+TypeScript builds, Prettier, ESLint, and Vitest are configured at the root. CI runs the same validation command documented in [Contributing](../CONTRIBUTING.md). Release automation, GraphQL client selection, hosted infrastructure providers, and implementations for jobs, storage, and application realtime events remain open.

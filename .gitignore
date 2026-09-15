@@ -9,3 +9,9 @@ Thumbs.db
 
 # Node.js dependencies
 node_modules/
+
+# Build and test output
+dist/
+coverage/
+*.tsbuildinfo
+.cache/

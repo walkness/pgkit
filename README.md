@@ -6,6 +6,8 @@ The goal is to make it faster to build full-stack applications that use PostgreS
 
 PgKit is intended to provide reusable application infrastructure around PostGraphile so that common product needs can be solved once and reused across projects.
 
+PgKit is Node.js library code that runs inside processes owned and deployed by the consuming application. The default path does not require a PgKit-owned standalone service, sidecar, daemon, container, or companion runtime. Applications may use PgKit libraries in web services, workers, scheduled jobs, or intentionally separate processes when their architecture requires it.
+
 ## Project direction
 
 The project is centered on a simple idea:
@@ -30,6 +32,7 @@ PgKit should be useful to developers who want PostgreSQL, GraphQL, and PostGraph
 
 The project should emphasize:
 
+- library-first code hosted in processes controlled by the consuming application
 - local development as a first-class workflow
 - PostgreSQL-native data modeling
 - explicit, inspectable database schema
@@ -39,14 +42,20 @@ The project should emphasize:
 - bring-your-own infrastructure where practical
 - clear boundaries between database schema, server behavior, and frontend helpers
 
+PgKit is currently designed for greenfield projects. It targets PostGraphile 5 exclusively and follows the current stable versions of its other dependencies. PostGraphile 4, deprecated APIs, legacy schemas, and historical compatibility layers are out of scope unless that policy is changed explicitly in the future.
+
 ## Repository structure
 
-PgKit is organized as a Node.js monorepo. Future packages will live under `packages/` and may be published independently. Focused packages can provide individual capabilities, while higher-level preset packages can compose them into an integrated setup.
+PgKit is a Node.js monorepo with packages that can be adopted independently:
 
-No implementation packages exist yet. Package names, boundaries, and tooling will be introduced only as concrete requirements emerge.
+- [`@pgkit/core`](packages/core/README.md): migration configuration, planning, SQL generation, execution, and the shared response adapter interface.
+
+Build and validation tooling is shared at the repository root; see [Contributing](CONTRIBUTING.md) for setup and checks.
 
 ## Status
 
-This project is at the initial exploration stage. The current priority is to create a minimal repository that captures the project direction and provides a clean place to develop the first concrete module.
+PgKit has its first implementation and remains experimental. Public APIs may change before a stable release; the project does not claim extensive production use.
 
-See [Project Context](docs/project-context.md) for the current exploration areas. Choices beyond the basic Node.js workspace structure remain intentionally open.
+Storage, background jobs, application event delivery, client helpers, and scaffolding remain future areas. See [Project Context](docs/project-context.md) for the current scope and design constraints.
+
+Database-owning integrations follow the [Database Schema and Migrations](docs/database-schema-and-migrations.md) architecture decision. Each provider supplies one migration plan that PgKit can either apply directly or render as SQL for the developer's existing migration system.

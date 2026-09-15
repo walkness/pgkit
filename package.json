@@ -5,5 +5,27 @@
   "packageManager": "npm@11.19.0",
   "workspaces": [
     "packages/*"
-  ]
+  ],
+  "scripts": {
+    "build": "node node_modules/typescript-native/bin/tsc -b",
+    "check": "npm run format:check && npm run lint && npm run typecheck && npm test",
+    "clean": "node node_modules/typescript-native/bin/tsc -b --clean",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "lint": "eslint . --max-warnings 0",
+    "test": "vitest run",
+    "typecheck": "node node_modules/typescript-native/bin/tsc -b --pretty false && node node_modules/typescript-native/bin/tsc -p tsconfig.tests.json --pretty false"
+  },
+  "devDependencies": {
+    "@eslint/js": "10.0.1",
+    "@types/node": "24.10.1",
+    "@types/pg": "8.15.6",
+    "eslint": "10.10.0",
+    "globals": "17.12.0",
+    "prettier": "3.9.6",
+    "typescript": "6.0.3",
+    "typescript-eslint": "8.70.0",
+    "typescript-native": "npm:typescript@7.0.2",
+    "vitest": "5.0.0"
+  }
 }
