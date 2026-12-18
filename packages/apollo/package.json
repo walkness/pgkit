@@ -1,0 +1,44 @@
+{
+  "name": "@pgkit/apollo",
+  "version": "0.0.0",
+  "description": "Apollo Client cache configuration and direct PostGraphile 5 execution.",
+  "type": "module",
+  "license": "MIT",
+  "sideEffects": false,
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./server": {
+      "types": "./dist/server.d.ts",
+      "default": "./dist/server.js"
+    }
+  },
+  "files": [
+    "dist"
+  ],
+  "engines": {
+    "node": ">=24.0.0"
+  },
+  "dependencies": {
+    "@graphql-typed-document-node/core": "^3.2.0"
+  },
+  "peerDependencies": {
+    "@apollo/client": "^4.3.0",
+    "graphql": "^16.14.2",
+    "postgraphile": "^5.1.5",
+    "rxjs": "^7.8.2"
+  },
+  "peerDependenciesMeta": {
+    "postgraphile": {
+      "optional": true
+    }
+  },
+  "devDependencies": {
+    "@apollo/client": "4.3.0",
+    "graphql": "16.14.2",
+    "postgraphile": "5.1.5",
+    "rxjs": "7.8.2"
+  }
+}

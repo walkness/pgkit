@@ -4,6 +4,7 @@
     { "path": "./packages/core" },
     { "path": "./packages/auth" },
     { "path": "./packages/nextjs" },
+    { "path": "./packages/apollo" },
     { "path": "./examples/basic" }
   ]
 }

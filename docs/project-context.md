@@ -38,7 +38,7 @@ The same policy applies to other dependencies and integrations: new work targets
 
 ## Application platform areas
 
-Authentication, migration tooling, and Next.js server integration are implemented. Storage, jobs, application event delivery, and client helpers remain future areas.
+Authentication, migration tooling, Next.js server integration, and Apollo client helpers are implemented. Storage, jobs, and application event delivery remain future areas.
 
 ### Auth and session context
 
@@ -62,11 +62,11 @@ Applications often need a way to notify clients when relevant data changes, jobs
 
 Applications need frontend helpers that make these platform pieces straightforward to use without forcing all users into one frontend framework or GraphQL client.
 
-[`@pgkit/nextjs`](../packages/nextjs/README.md) provides the server integration for Next.js App Router Route Handlers. Framework-independent client helpers and a GraphQL client choice remain open.
+[`@pgkit/nextjs`](../packages/nextjs/README.md) provides the server integration for Next.js App Router Route Handlers. [`@pgkit/apollo`](../packages/apollo/README.md) provides optional, framework-independent Apollo cache configuration and direct Grafast execution. Applications can use other GraphQL clients. TypeScript code generation remains application-owned.
 
 ## Package model
 
-PgKit is a Node.js monorepo containing packages that can be published separately and adopted incrementally. The current packages are `@pgkit/core` for shared interfaces and migration tooling, `@pgkit/auth` for authentication and session integration, and `@pgkit/nextjs` for Next.js HTTP hosting. The basic example composes Core and Auth with an application-owned Node HTTP server.
+PgKit is a Node.js monorepo containing packages that can be published separately and adopted incrementally. The current packages are `@pgkit/core` for shared interfaces and migration tooling, `@pgkit/auth` for authentication and session integration, `@pgkit/nextjs` for Next.js HTTP hosting, and `@pgkit/apollo` for optional Apollo integration. The basic example composes Core and Auth with an application-owned Node HTTP server.
 
 Future packages may address storage, jobs, client helpers, or opinionated presets. Their boundaries will follow concrete application requirements.
 

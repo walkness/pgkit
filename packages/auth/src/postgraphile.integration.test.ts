@@ -6,11 +6,18 @@ import { postgraphile, type PostGraphileInstance } from "postgraphile";
 import { makePgService } from "postgraphile/adaptors/pg";
 import { grafserv } from "postgraphile/grafserv/node";
 import { context, lambda } from "postgraphile/grafast";
+import { parse } from "postgraphile/graphql";
 import { PostGraphileAmberPreset } from "postgraphile/presets/amber";
 import { extendSchema } from "postgraphile/utils";
 import { migrate } from "@pgkit/core";
 import { createManagedPgKitAuth } from "./index.js";
 import { nodeResponsePlugin } from "../../../examples/basic/src/response.js";
+import {
+  createPostGraphileExecutor,
+  createPostGraphileRequestContext,
+  getPostGraphileCacheMetadata,
+  PgKitApolloPreset,
+} from "../../apollo/src/server.js";
 
 declare global {
   namespace Grafast {
@@ -92,7 +99,7 @@ describeWithPostgres("PostGraphile auth", () => {
       );
 
       instance = postgraphile({
-        extends: [PostGraphileAmberPreset, managed.postgraphile.preset],
+        extends: [PostGraphileAmberPreset, managed.postgraphile.preset, PgKitApolloPreset],
         plugins: [applicationContextPlugin, nodeResponsePlugin],
         grafast: { context: () => ({ applicationMarker: "preserved" }) },
         pgServices: [makePgService({ connectionString: databaseUrl!, schemas: [appSchema] })],
@@ -111,6 +118,13 @@ describeWithPostgres("PostGraphile auth", () => {
       const address = server.address();
       if (!address || typeof address === "string") throw new Error("Expected a TCP listener");
       const endpoint = `http://127.0.0.1:${address.port}/graphql`;
+      const executeDirect = createPostGraphileExecutor({ postgraphile: instance });
+      const metadata = getPostGraphileCacheMetadata(await instance.getSchema());
+      expect(metadata.node).toMatchObject({
+        idField: "id",
+        types: expect.arrayContaining(["Visible"]),
+      });
+      expect(metadata.connections.Query?.allVisibles).toContain("condition");
       const graphql = (
         query: string,
         variables?: Record<string, unknown>,
@@ -130,6 +144,9 @@ describeWithPostgres("PostGraphile auth", () => {
         data: { allVisibles: { nodes: unknown[] } };
       };
       expect(anonymousBody.data.allVisibles.nodes).toEqual([]);
+      expect(
+        await executeDirect({ document: parse("{ allVisibles { nodes { id } } }") }),
+      ).toMatchObject(anonymousBody);
 
       const email = `ada-${suffix}@example.com`;
       const password = "correct horse battery staple";
@@ -190,6 +207,21 @@ describeWithPostgres("PostGraphile auth", () => {
       const setCookie = response.headers.get("set-cookie");
       if (!setCookie) throw new Error("Expected a session cookie");
       const sessionCookie = setCookie.split(";", 1)[0]!;
+      const directSession = await executeDirect({
+        document: parse(
+          "{ pgKitSession { user { email } } allVisibles { nodes { id } } applicationContextMarker }",
+        ),
+        requestContext: createPostGraphileRequestContext(
+          new Request(endpoint, { headers: { cookie: sessionCookie } }),
+        ),
+      });
+      expect(directSession).toMatchObject({
+        data: {
+          pgKitSession: { user: { email } },
+          allVisibles: { nodes: [expect.anything()] },
+          applicationContextMarker: "preserved",
+        },
+      });
       const sessionResponse = await graphql(
         "{ pgKitSession { user { email } } }",
         undefined,

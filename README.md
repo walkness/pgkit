@@ -51,6 +51,7 @@ PgKit is a Node.js monorepo with packages that can be adopted independently:
 - [`@pgkit/core`](packages/core/README.md): migration configuration, planning, SQL generation, execution, and the shared response adapter interface.
 - [`@pgkit/auth`](packages/auth/README.md): managed or application-owned Better Auth integration, GraphQL auth fields, session context, cookie delivery, and PostgreSQL RLS settings.
 - [`@pgkit/nextjs`](packages/nextjs/README.md): PostGraphile HTTP and streaming responses through Next.js App Router Route Handlers.
+- [`@pgkit/apollo`](packages/apollo/README.md): schema-derived Apollo cache configuration and direct Grafast execution, independent of Next.js and code generation.
 
 The [basic example](examples/basic/README.md) runs auth and PostGraphile in an application-owned Node HTTP process with a disposable PostgreSQL database. Build and validation tooling is shared at the repository root; see [Contributing](CONTRIBUTING.md) for setup and checks.
 
@@ -58,7 +59,7 @@ The [basic example](examples/basic/README.md) runs auth and PostGraphile in an a
 
 PgKit has its first implementation and remains experimental. Public APIs may change before a stable release; the project does not claim extensive production use.
 
-Storage, background jobs, application event delivery, client helpers, and scaffolding remain future areas. See [Project Context](docs/project-context.md) for the current scope and design constraints.
+Storage, background jobs, application event delivery, and scaffolding remain future areas. See [Project Context](docs/project-context.md) for the current scope and design constraints.
 
 Database-owning integrations follow the [Database Schema and Migrations](docs/database-schema-and-migrations.md) architecture decision. Each provider supplies one migration plan that PgKit can either apply directly or render as SQL for the developer's existing migration system.
 
