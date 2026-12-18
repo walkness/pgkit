@@ -3,8 +3,8 @@
 PostGraphile 5 integration for Next.js App Router Route Handlers. Next owns the
 HTTP process; this package starts no listener.
 
-Requires Node.js 24 or later and peer dependencies Next.js `^16.3.4` and
-PostGraphile `^5.1.5`. This is a pre-release
+Requires Node.js 24 or later and peer dependencies Next.js `^16.3.4`,
+PostGraphile `^5.1.5` and `@pgkit/core` from the same release. This is a pre-release
 package; its public API may change before the first stable release.
 
 It supports:

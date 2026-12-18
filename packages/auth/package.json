@@ -1,5 +1,6 @@
 {
   "name": "@pgkit/auth",
+  "private": true,
   "version": "0.0.0",
   "description": "Better Auth integration for PostGraphile 5 and PgKit.",
   "type": "module",
@@ -23,16 +24,22 @@
     "node": ">=24.0.0"
   },
   "dependencies": {
-    "@pgkit/core": "0.0.0",
     "better-auth": "1.7.30",
     "kysely": "0.29.5",
     "pg": "8.23.0",
     "pg-connection-string": "2.14.0"
   },
   "peerDependencies": {
+    "@pgkit/core": "0.0.0",
     "postgraphile": "^5.1.5"
   },
+  "peerDependenciesMeta": {
+    "@pgkit/core": {
+      "optional": true
+    }
+  },
   "devDependencies": {
+    "@pgkit/core": "0.0.0",
     "postgraphile": "5.1.5"
   }
 }

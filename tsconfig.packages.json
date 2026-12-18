@@ -1,0 +1,13 @@
+{
+  "extends": "./tsconfig.base.json",
+  "compilerOptions": {
+    "composite": false,
+    "declarationMap": false,
+    "sourceMap": false,
+    "rootDir": "packages",
+    "types": ["node"],
+    "paths": { "@pgkit/core": ["./packages/core/src/index.ts"] }
+  },
+  "include": ["packages/*/src/**/*.ts"],
+  "exclude": ["**/*.test.ts"]
+}

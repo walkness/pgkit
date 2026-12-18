@@ -15,7 +15,9 @@
     "format": "prettier --write .",
     "format:check": "prettier --check .",
     "lint": "eslint . --max-warnings 0",
+    "pack:packages": "node scripts/pack-packages.mjs",
     "test": "vitest run",
+    "test:packages": "npm run pack:packages -- --test",
     "typecheck": "node node_modules/typescript-native/bin/tsc -b --pretty false && node node_modules/typescript-native/bin/tsc -p tsconfig.tests.json --pretty false"
   },
   "devDependencies": {
@@ -25,6 +27,7 @@
     "eslint": "10.10.0",
     "globals": "17.12.0",
     "prettier": "3.9.6",
+    "semver": "7.8.5",
     "typescript": "6.0.3",
     "typescript-eslint": "8.70.0",
     "typescript-native": "npm:typescript@7.0.2",

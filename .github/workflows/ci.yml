@@ -4,6 +4,10 @@ on:
   pull_request:
   push:
     branches: [main]
+    tags: ["v*"]
+
+permissions:
+  contents: read
 
 jobs:
   test:
@@ -28,6 +32,14 @@ jobs:
       PGKIT_TEST_DATABASE_URL: postgres://postgres:postgres@127.0.0.1:5432/pgkit_test
 
     steps:
+      - name: Use the release tag as the package version
+        if: github.ref_type == 'tag'
+        run: |
+          if [[ "${{ github.event.repository.visibility }}" != public ]]; then
+            echo "::error::Anonymous downloads require a public repository."
+            exit 1
+          fi
+          echo "PGKIT_VERSION=${GITHUB_REF_NAME#v}" >> "$GITHUB_ENV"
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
@@ -35,6 +47,63 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm run check
-      - run: npm run build
-      - run: npm pack --dry-run --workspace @pgkit/core
-      - run: npm pack --dry-run --workspace @pgkit/auth
+      - run: npm run test:packages
+      - uses: actions/upload-artifact@v4
+        if: github.ref_type == 'tag'
+        with:
+          name: packages
+          path: dist/${{ env.PGKIT_VERSION }}/*.tgz
+          if-no-files-found: error
+
+  # Builds a complete draft release. A maintainer publishes it, which makes it
+  # immutable, so packages are never attached to a published release.
+  draft-release:
+    if: github.ref_type == 'tag'
+    needs: test
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    env:
+      GH_REPO: ${{ github.repository }}
+      GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      RELEASE_URL: ${{ github.server_url }}/${{ github.repository }}/releases/download/${{ github.ref_name }}
+    steps:
+      - uses: actions/download-artifact@v5
+        with:
+          name: packages
+          path: dist
+      - name: Write install commands
+        run: |
+          {
+            echo '## Install PgKit'
+            echo
+            echo 'Use Node.js 24 or later. Run the commands for the packages you need.'
+            echo 'Auth and Next.js also require Core from this release.'
+            echo
+            echo '```sh'
+            for file in dist/*.tgz; do
+              echo "npm install $RELEASE_URL/${file##*/}"
+            done
+            echo '```'
+          } > install.md
+          cat install.md >> "$GITHUB_STEP_SUMMARY"
+      - name: Create or update the draft release
+        run: |
+          if draft=$(gh release view "$GITHUB_REF_NAME" --json isDraft --jq .isDraft 2>/dev/null); then
+            if [[ $draft != true ]]; then
+              echo "::error::Release $GITHUB_REF_NAME is already published. Tag a new version."
+              exit 1
+            fi
+            # Rerun: keep any notes already written in the draft.
+          else
+            flags=()
+            if [[ $GITHUB_REF_NAME == *-* ]]; then flags+=(--prerelease); fi
+            gh release create "$GITHUB_REF_NAME" --draft --verify-tag \
+              --title "$GITHUB_REF_NAME" --notes-file install.md "${flags[@]}"
+          fi
+          gh release upload "$GITHUB_REF_NAME" dist/*.tgz --clobber
+      - name: Verify the draft holds exactly the tested packages
+        run: |
+          gh release download "$GITHUB_REF_NAME" --dir downloaded
+          diff <(cd dist && ls) <(cd downloaded && ls)
+          for file in dist/*.tgz; do cmp "$file" "downloaded/${file##*/}"; done

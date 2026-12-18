@@ -8,6 +8,28 @@ PgKit is intended to provide reusable application infrastructure around PostGrap
 
 PgKit is Node.js library code that runs inside processes owned and deployed by the consuming application. The default path does not require a PgKit-owned standalone service, sidecar, daemon, container, or companion runtime. Applications may use PgKit libraries in web services, workers, scheduled jobs, or intentionally separate processes when their architecture requires it.
 
+## Install in an application
+
+Use Node.js 24 or later. Open [Releases](https://github.com/walkness/pgkit/releases)
+and copy the `npm install` command for each package you need. Installation
+requires no GitHub account, token or registry configuration.
+
+Auth and Next.js require Core from the same release. For example, this installs
+Auth and Core from the release tagged `v0.1.0`. Substitute the tag and version of
+the release you want.
+
+```sh
+npm install \
+  https://github.com/walkness/pgkit/releases/download/v0.1.0/pgkit-core-0.1.0.tgz \
+  https://github.com/walkness/pgkit/releases/download/v0.1.0/pgkit-auth-0.1.0.tgz
+```
+
+Import the packages as `@pgkit/core` and `@pgkit/auth`. npm reports an error if
+the installed Core does not match the release of Auth or Next.js. See the
+[package READMEs](#repository-structure) for other peer dependencies.
+
+Commit your lockfile. To upgrade, run the install commands from the new release.
+
 ## Project direction
 
 The project is centered on a simple idea:

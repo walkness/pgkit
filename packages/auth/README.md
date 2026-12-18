@@ -8,6 +8,9 @@ This package is experimental. It targets Node 24+, PostGraphile 5, and the
 dependency versions declared in [package.json](./package.json). There is no
 PostGraphile 4 or legacy-library compatibility layer.
 
+Install `@pgkit/core` from the same release alongside this package. It is
+declared as an optional peer dependency.
+
 ## Responsibilities
 
 Better Auth owns credentials, identity tables, sessions, plugins, and schema

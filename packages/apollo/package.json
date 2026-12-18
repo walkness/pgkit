@@ -1,5 +1,6 @@
 {
   "name": "@pgkit/apollo",
+  "private": true,
   "version": "0.0.0",
   "description": "Apollo Client cache configuration and direct PostGraphile 5 execution.",
   "type": "module",
